@@ -56,11 +56,14 @@ export const documents = pgTable("documents", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id),
   title: text("title").notNull(),
-  type: text("type").notNull(), // policy, procedure, registry, plan
+  type: text("type").notNull(), // policy, procedure, registry, plan, testing, training, compliance
+  templateType: text("template_type"), // dti_policy, test_protocol, test_report, operator_training_plan, compliance_documentation, etc.
   status: text("status").notNull().default("draft"), // draft, current, expired
   fileUrl: text("file_url"),
   fileSize: integer("file_size"),
   generatedData: text("generated_data"), // JSON with wizard answers
+  templateData: text("template_data"), // JSON with template-specific data from wizard
+  supportedStandards: text("supported_standards").array(), // Array of standard codes: CWA 18150:2024, ED-286, etc.
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
