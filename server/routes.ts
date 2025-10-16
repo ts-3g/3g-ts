@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import bcrypt from "bcrypt";
 import { z } from "zod";
-import { insertUserSchema } from "@shared/schema";
+import { insertUserSchema, insertDocumentSchema } from "@shared/schema";
 
 // Extend Express Session
 declare module "express-session" {
@@ -290,6 +290,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     const documents = await storage.getUserDocuments(userId);
     res.json({ documents });
+  });
+
+  // Create document
+  app.post("/api/documents", async (req: Request, res: Response) => {
+    const userId = req.session.userId;
+    
+    if (!userId) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+
+    try {
+      const documentData = insertDocumentSchema.parse({
+        ...req.body,
+        userId,
+      });
+
+      const document = await storage.createDocument(documentData);
+      res.json(document);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid document data", details: error.errors });
+      }
+      throw error;
+    }
   });
 
   // Get all courses

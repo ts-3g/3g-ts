@@ -10,6 +10,7 @@ import Login from "@/pages/Login";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import CookiePolicy from "@/pages/CookiePolicy";
 import StandardsLibrary from "@/pages/StandardsLibrary";
+import Documents from "@/pages/Documents";
 import CookieBanner from "@/components/CookieBanner";
 import NotFound from "@/pages/not-found";
 
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/login" component={Login} />
       <Route path="/standards" component={StandardsLibrary} />
+      <Route path="/documents" component={Documents} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/cookie-policy" component={CookiePolicy} />
       <Route component={NotFound} />

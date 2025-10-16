@@ -53,12 +53,20 @@ export default function Dashboard() {
               <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard</h1>
               <p className="text-muted-foreground">Monitor your C-UAS compliance and training status</p>
             </div>
-            <Link href="/standards">
-              <Button variant="outline" className="gap-2" data-testid="button-standards-library">
-                <BookOpen className="h-4 w-4" />
-                Biblioteka Standardów
-              </Button>
-            </Link>
+            <div className="flex gap-2 flex-wrap">
+              <Link href="/documents">
+                <Button variant="outline" className="gap-2" data-testid="button-documents">
+                  <FileText className="h-4 w-4" />
+                  Dokumenty
+                </Button>
+              </Link>
+              <Link href="/standards">
+                <Button variant="outline" className="gap-2" data-testid="button-standards-library">
+                  <BookOpen className="h-4 w-4" />
+                  Biblioteka Standardów
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
 
