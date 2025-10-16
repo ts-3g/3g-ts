@@ -334,6 +334,130 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ subscription });
   });
 
+  // C-UAS Standards API endpoints
+  
+  // Get all standards
+  app.get("/api/standards", async (req: Request, res: Response) => {
+    const standards = await storage.getAllStandards();
+    res.json({ standards });
+  });
+
+  // Get standard by ID
+  app.get("/api/standards/:id", async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const standard = await storage.getStandard(id);
+    
+    if (!standard) {
+      return res.status(404).json({ error: "Standard not found" });
+    }
+    
+    res.json({ standard });
+  });
+
+  // Get all scenarios
+  app.get("/api/scenarios", async (req: Request, res: Response) => {
+    const scenarios = await storage.getAllScenarios();
+    res.json({ scenarios });
+  });
+
+  // Get scenario by ID
+  app.get("/api/scenarios/:id", async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const scenario = await storage.getScenario(id);
+    
+    if (!scenario) {
+      return res.status(404).json({ error: "Scenario not found" });
+    }
+    
+    res.json({ scenario });
+  });
+
+  // Get user compliance checklists
+  app.get("/api/checklists", async (req: Request, res: Response) => {
+    const userId = req.session.userId;
+    
+    if (!userId) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+
+    const checklists = await storage.getUserChecklists(userId);
+    res.json({ checklists });
+  });
+
+  // Get checklist items
+  app.get("/api/checklists/:id/items", async (req: Request, res: Response) => {
+    const userId = req.session.userId;
+    
+    if (!userId) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+
+    const { id } = req.params;
+    
+    // Verify checklist belongs to user
+    const checklist = await storage.getChecklist(id);
+    if (!checklist) {
+      return res.status(404).json({ error: "Checklist not found" });
+    }
+    
+    if (checklist.userId !== userId) {
+      return res.status(403).json({ error: "Forbidden - access denied" });
+    }
+    
+    const items = await storage.getChecklistItems(id);
+    res.json({ items });
+  });
+
+  // Get user risk assessments
+  app.get("/api/risk-assessments", async (req: Request, res: Response) => {
+    const userId = req.session.userId;
+    
+    if (!userId) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+
+    const assessments = await storage.getUserRiskAssessments(userId);
+    res.json({ assessments });
+  });
+
+  // Get user staff certifications
+  app.get("/api/staff-certifications", async (req: Request, res: Response) => {
+    const userId = req.session.userId;
+    
+    if (!userId) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+
+    const certifications = await storage.getUserCertifications(userId);
+    res.json({ certifications });
+  });
+
+  // Seed standards and scenarios (admin only - for initial setup)
+  app.post("/api/seed/standards", async (req: Request, res: Response) => {
+    try {
+      const userId = req.session.userId;
+      
+      // Check if user is authenticated and is admin
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+
+      const user = await storage.getUser(userId);
+      if (!user || user.role !== "admin") {
+        return res.status(403).json({ error: "Forbidden - admin access required" });
+      }
+
+      // Import and run seed function
+      const { seedStandards } = await import("./seed-standards");
+      await seedStandards();
+
+      res.json({ message: "Standards and scenarios seeded successfully" });
+    } catch (error) {
+      console.error("Seed error:", error);
+      res.status(500).json({ error: "Failed to seed standards" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

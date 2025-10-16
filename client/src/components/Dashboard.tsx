@@ -3,7 +3,9 @@ import ComplianceWidget from "./ComplianceWidget";
 import DocumentCard from "./DocumentCard";
 import CourseCard from "./CourseCard";
 import ActivityFeed from "./ActivityFeed";
-import { Users, FileText, GraduationCap, Shield } from "lucide-react";
+import { Users, FileText, GraduationCap, Shield, BookOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import courseImage1 from "@assets/generated_images/Security_training_course_image_a3ee87c3.png";
 import courseImage2 from "@assets/generated_images/Incident_response_training_image_d87bec96.png";
 
@@ -46,8 +48,18 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 md:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard</h1>
-          <p className="text-muted-foreground">Monitor your C-UAS compliance and training status</p>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard</h1>
+              <p className="text-muted-foreground">Monitor your C-UAS compliance and training status</p>
+            </div>
+            <Link href="/standards">
+              <Button variant="outline" className="gap-2" data-testid="button-standards-library">
+                <BookOpen className="h-4 w-4" />
+                Biblioteka Standardów
+              </Button>
+            </Link>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-4 gap-6 mb-8">
