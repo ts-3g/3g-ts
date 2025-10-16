@@ -119,6 +119,107 @@ export const auditLogs = pgTable("audit_logs", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+// C-UAS Standards table
+export const standards = pgTable("standards", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  code: text("code").notNull().unique(), // CWA 18150:2024, ED-286, ASTM F3482, MIL-STD-810
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  category: text("category").notNull(), // testing, operational, certification, military
+  organization: text("organization").notNull(), // CEN-CENELEC, EUROCAE, ASTM, DoD
+  publicationDate: timestamp("publication_date"),
+  fileUrl: text("file_url"),
+  documentContent: text("document_content"), // JSON with parsed standard content
+  applicableScenarios: text("applicable_scenarios").array(), // prison, airport, nuclear, etc.
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Standard Scenarios table (10 scenarios from CWA 18150)
+export const standardScenarios = pgTable("standard_scenarios", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  code: text("code").notNull().unique(), // SC1, SC2, ... SC10
+  name: text("name").notNull(), // Prison, Airport, Nuclear Plant, etc.
+  category: text("category").notNull(), // critical_infrastructure, public_events, border_protection
+  description: text("description").notNull(),
+  threatLevel: text("threat_level").notNull(), // low, medium, high, critical
+  operationalNeeds: text("operational_needs"), // JSON with operational requirements
+  functionalRequirements: text("functional_requirements"), // JSON with functional requirements
+  performanceRequirements: text("performance_requirements"), // JSON with performance metrics
+  riskFactors: text("risk_factors"), // JSON with risk indicators
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Compliance Checklists table
+export const complianceChecklists = pgTable("compliance_checklists", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  standardId: varchar("standard_id").notNull().references(() => standards.id),
+  scenarioId: varchar("scenario_id").references(() => standardScenarios.id),
+  title: text("title").notNull(),
+  status: text("status").notNull().default("in_progress"), // not_started, in_progress, completed
+  completionPercentage: integer("completion_percentage").notNull().default(0),
+  assignedTo: text("assigned_to"),
+  dueDate: timestamp("due_date"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Checklist Items table
+export const checklistItems = pgTable("checklist_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  checklistId: varchar("checklist_id").notNull().references(() => complianceChecklists.id),
+  requirementCode: text("requirement_code").notNull(),
+  requirementText: text("requirement_text").notNull(),
+  category: text("category").notNull(), // detection, tracking, identification, mitigation, operational
+  priority: text("priority").notNull(), // mandatory, recommended, optional
+  status: text("status").notNull().default("pending"), // pending, compliant, non_compliant, not_applicable
+  evidence: text("evidence"), // URL or description of compliance evidence
+  notes: text("notes"),
+  verifiedBy: varchar("verified_by").references(() => users.id),
+  verifiedAt: timestamp("verified_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Risk Assessments table (SORA methodology)
+export const riskAssessments = pgTable("risk_assessments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  scenarioId: varchar("scenario_id").references(() => standardScenarios.id),
+  title: text("title").notNull(),
+  assessmentDate: timestamp("assessment_date").notNull().defaultNow(),
+  intrinsicGroundRisk: text("intrinsic_ground_risk"), // 1-10 scale
+  airRisk: text("air_risk"), // low, medium, high
+  mitigationMeasures: text("mitigation_measures"), // JSON array of measures
+  residualRisk: text("residual_risk"), // acceptable, tolerable, unacceptable
+  kri: text("kri"), // JSON with Key Risk Indicators
+  soraSteps: text("sora_steps"), // JSON with 10-step SORA methodology results
+  status: text("status").notNull().default("draft"), // draft, approved, expired
+  approvedBy: varchar("approved_by").references(() => users.id),
+  approvedAt: timestamp("approved_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Staff Certifications table (ASTM and other certifications)
+export const staffCertifications = pgTable("staff_certifications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  certificationType: text("certification_type").notNull(), // ASTM_C_UAS_Operator, ASTM_DTI_Specialist, Custom
+  certificationBody: text("certification_body").notNull(), // ASTM, EASA, National Authority
+  certificateNumber: text("certificate_number").notNull(),
+  issueDate: timestamp("issue_date").notNull(),
+  expiryDate: timestamp("expiry_date").notNull(),
+  competencies: text("competencies").array(), // DTI, Mitigation, Risk Assessment, etc.
+  recertificationRequired: boolean("recertification_required").notNull().default(true),
+  documentUrl: text("document_url"),
+  status: text("status").notNull().default("active"), // active, expired, suspended, revoked
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -170,6 +271,42 @@ export const insertAuditLogSchema = createInsertSchema(auditLogs).omit({
   createdAt: true,
 });
 
+export const insertStandardSchema = createInsertSchema(standards).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertStandardScenarioSchema = createInsertSchema(standardScenarios).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertComplianceChecklistSchema = createInsertSchema(complianceChecklists).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertChecklistItemSchema = createInsertSchema(checklistItems).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertRiskAssessmentSchema = createInsertSchema(riskAssessments).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertStaffCertificationSchema = createInsertSchema(staffCertifications).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -187,3 +324,15 @@ export type InsertCertificate = z.infer<typeof insertCertificateSchema>;
 export type Certificate = typeof certificates.$inferSelect;
 export type InsertAuditLog = z.infer<typeof insertAuditLogSchema>;
 export type AuditLog = typeof auditLogs.$inferSelect;
+export type InsertStandard = z.infer<typeof insertStandardSchema>;
+export type Standard = typeof standards.$inferSelect;
+export type InsertStandardScenario = z.infer<typeof insertStandardScenarioSchema>;
+export type StandardScenario = typeof standardScenarios.$inferSelect;
+export type InsertComplianceChecklist = z.infer<typeof insertComplianceChecklistSchema>;
+export type ComplianceChecklist = typeof complianceChecklists.$inferSelect;
+export type InsertChecklistItem = z.infer<typeof insertChecklistItemSchema>;
+export type ChecklistItem = typeof checklistItems.$inferSelect;
+export type InsertRiskAssessment = z.infer<typeof insertRiskAssessmentSchema>;
+export type RiskAssessment = typeof riskAssessments.$inferSelect;
+export type InsertStaffCertification = z.infer<typeof insertStaffCertificationSchema>;
+export type StaffCertification = typeof staffCertifications.$inferSelect;
