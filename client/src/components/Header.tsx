@@ -7,11 +7,11 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogin = () => {
-    console.log("Login clicked");
+    window.location.href = "/login";
   };
 
   const handleSignup = () => {
-    console.log("Signup clicked");
+    window.location.href = "/register";
   };
 
   return (

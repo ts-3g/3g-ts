@@ -65,12 +65,30 @@ export default function Register() {
 
   const onSubmit = async (data: RegisterForm) => {
     setIsLoading(true);
-    console.log("Registration data:", data);
-    // TODO: Implement actual registration logic
-    setTimeout(() => {
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        console.error("Registration failed:", result.error);
+        alert("Rejestracja nieudana: " + (typeof result.error === 'string' ? result.error : JSON.stringify(result.error)));
+        return;
+      }
+
+      console.log("Registration successful:", result);
+      alert("Rejestracja udana! Możesz się teraz zalogować.");
+      window.location.href = "/dashboard";
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Błąd rejestracji. Spróbuj ponownie.");
+    } finally {
       setIsLoading(false);
-      console.log("Registration successful");
-    }, 2000);
+    }
   };
 
   return (
