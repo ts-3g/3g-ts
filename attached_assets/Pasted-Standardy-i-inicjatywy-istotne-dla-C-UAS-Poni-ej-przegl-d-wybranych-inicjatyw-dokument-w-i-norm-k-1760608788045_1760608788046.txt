@@ -1,0 +1,146 @@
+Standardy i inicjatywy istotne dla C-UAS
+
+Poniżej przegląd wybranych inicjatyw, dokumentów i norm, które mogą stanowić filary polityki antydronowej.
+
+Inicjatywa / dokument	Zakres / rola	Uwagi użyteczne przy polityce
+CWA 18150:2024 “Unmanned aircraft systems – Counter UAS – Testing methodology”	CEN Workshop Agreement opracowany w ramach projektu COURAGEOUS, definiujący standardową metodologię testów systemów DTI (detekcja, śledzenie, identyfikacja). 
+evs.ee
++8
+CEN-CENELEC
++8
+cuashub.com
++8
+	Kluczowy dokument referencyjny: można go uwzględnić jako wymaganie techniczne w zamówieniach publicznych C-UAS.
+Jednym z ograniczeń: nie obejmuje części neutralizacji (mitigation) — czyli nie reguluje zakłóceń, przejęcia czy środków kinetycznych. 
+CEN-CENELEC
++2
+BSI Knowledge
++2
+
+Definiuje scenariusze testowe, wskaźniki ryzyka i wymagania operacyjne dla różnych scenariuszy użytkowych (np. więzienia, infrastruktura krytyczna). 
+CEN-CENELEC
++2
+Unmanned Airspace
++2
+
+Standardy EUROCAE / EUROCONTROL / WG-115 / SC-238	Prace nad standardami operacyjnymi dla integracji systemów C-UAS w przestrzeni lotniczej i interoperacyjności. 
+eurocontrol.int
+	W kontekście lotnisk i przestrzeni kontrolowanej istotne są dokumenty takie jak ED-286 / DO-389 (OSED dla C-UAS w przestrzeni kontrolowanej) oraz ED-322 / DO-403 (wymagania wydajności i interoperacyjności detekcji UAS) 
+eurocontrol.int
+
+ASTM Standardy dla systemów UAS / szkolenia	ASTM pracuje nad standardami związanymi z systemami UAS, w tym szkoleniami i bezpieczeństwem. 
+ASTM International | ASTM
++1
+	W polityce antydronowej można uwzględnić wymagania certyfikacyjne dla operatorów i personelu systemów C-UAS (np. kompetencje, szkolenia zgodne z normami ASTM)
+Dokumenty badawcze / przeglądy naukowe	Przeglądy stanu techniki, wyzwania, trendy w C-UAS. 
+arXiv
+	Mogą wspomóc uzasadnienie techniczne polityki i wskazać przyszłe kierunki rozwoju (np. wyzwania związane z automatyzacją, AI, odpornością na zakłócenia)
+Przykłady standardów wojskowych / norm technicznych	Niektóre systemy C-UAS reklamują zgodność z normami wojskowymi (np. MIL-STD-810, MIL-STD-461) – np. system KAPAN Counter Drone System. 
+Marcom - Maritime and Coastal system
+	W polityce można wymagać od dostawców deklaracji zgodności z określonymi standardami środowiskowymi, odpornościowymi itp. (np. odporność na temperatury, drgania, zakłócenia elektromagnetyczne)
+Propozycje struktury polityki antydronowej z uwzględnieniem standardów i certyfikacji
+
+Poniżej schemat blokowy elementów, które warto uwzględnić w polityce oraz przykładowe zapisy.
+
+1. Cele i założenia
+
+Zapewnienie bezpieczeństwa przestrzeni powietrznej i ochrony przed nieautoryzowanymi dronami
+
+Zdefiniowanie zakresu stosowania (infrastruktura krytyczna, strefy zakazane, lotniska, imprezy masowe itd.)
+
+Ustalenie odpowiedzialności (np. operator systemu C-UAS, inspektorzy, służby reagowania)
+
+2. Ramy techniczne i standardy referencyjne
+
+Wskazanie CWA 18150:2024 jako obowiązkowego standardu testowego dla systemów DTI (z zastrzeżeniem, że dotyczy tylko detekcji/identyfikacji)
+
+Wymóg deklaracji zgodności z dodatkowymi normami środowiskowymi / wojskowymi (np. MIL-STD-810, MIL-STD-461)
+
+Wymaganie interoperacyjności i integracji z systemami lotniczymi, stacjami kontroli ruchu (odwołanie do prac WG-115/SC-238, ED-286 / ED-322)
+
+Wymóg dokumentacji testów fabrycznych i walidacyjnych zgodnie ze scenariuszami CWA 18150
+
+3. Procedury testowe i certyfikacyjne
+
+Wskazanie, że każdy system C-UAS przed użyciem operacyjnym musi przejść testy DTI zgodnie z CWA 18150 (lub jej aktualizacjami)
+
+Definicja roli niezależnych laboratoriów testowych i akredytacji instytucji testujących
+
+Okresowe przeglądy i recertyfikacja (np. co 1 rok lub co 2 lata)
+
+Raportowanie i dokumentowanie wyników testów (metryki, warunki testowe, scenariusze)
+
+4. Klasyfikacja systemów i wymagania operacyjne
+
+Klasyfikacja według:
+
+Obszaru działania (np. do kilku kilometrów, strefy lokalne, lotniska)
+
+Typu neutralizacji: pasywna (monitoring), półaktywna (sygnalizacja, alarm), aktywna (zakłócanie, przejęcie, środki kinetyczne)
+
+Dla każdej klasy wymagać minimalnych parametrów (zależnie od scenariuszy – prędkość drona, wysokość, typ środowiska, zakłócenia, liczba dronów)
+
+Włączenie wymagań operacyjnych określonych w CWA 18150 (np. czas reakcji, czas rozstawienia, liczba operatorów) 
+evs.ee
++4
+CEN-CENELEC
++4
+Unmanned Airspace
++4
+
+5. Użycie środków neutralizacji – ograniczenia i zgodność prawna
+
+Określenie, które środki neutralizacji są dozwolone w danym obszarze (np. zakazy użycia zakłóceń RF, zakłóceń GPS, przejęcia kontrolera)
+
+Wymaganie uzyskania zezwoleń od organów regulacyjnych (lotnictwo, urząd komunikacji, bezpieczeństwo państwa)
+
+Procedury akcji awaryjnych i eskalacji (np. najpierw ostrzeżenie, następnie ostrzał lub przejęcie)
+
+Mechanizmy nadzoru, audytu i raportowania użycia środków ingerujących
+
+6. Kompetencje i szkolenia
+
+Określenie wymogów kompetencyjnych dla operatorów i personelu obsługi (np. certyfikaty zgodne ze standardami ASTM, szkolenia zgodne z normami) 
+DRONELIFE
+
+Wymóg stałego doskonalenia i recertyfikacji personelu
+
+Audyty i testy umiejętności operacyjnych w środowisku realistycznym
+
+7. Zarządzanie ryzykiem i model certyfikacji
+
+Wprowadzenie analizy ryzyka dla scenariuszy (zgodnie z podejściem w CWA 18150: czynniki ryzyka jak typ drona, warunki środowiskowe etc.) 
+CEN-CENELEC
++1
+
+Kaskadowe poziomy certyfikacji w zależności od klasy systemu i zakresu działania
+
+Monitorowanie i raportowanie incydentów, błędów i awarii
+
+Mechanizmy aktualizacji norm w świetle postępu technologii
+
+8. Nadzór, audyt i zgodność
+
+Stworzenie instytucji nadzorującej (np. urząd ds. przestrzeni powietrznej, agencja bezpieczeństwa) odpowiedzialnej za certyfikację i kontrolę
+
+System inspekcji i audytów terenowych
+
+Wymaganie raportowania przypadków użycia, skuteczności, fałszywych alarmów itp.
+
+Mechanizmy sankcji za niezgodne użycie systemów
+
+Praktyczne sugestie i wyzwania
+
+Etap wdrożenia pilotażowego — zanim cała polityka będzie obowiązywać, uruchom program pilotażowy z systemami certyfikowanymi testowo
+
+Elastyczność na zmiany technologiczne — polityka musi przewidywać rewizje w miarę rozwoju AI, nowych protokołów komunikacyjnych dronów
+
+Współpraca międzynarodowa — dążenie do harmonizacji standardów z UE, NATO, innych państw
+
+Współpraca z rynkiem — angażowanie dostawców systemów C-UAS w proces definiowania wymagań i testów
+
+Uwzględnienie aspektów prywatności i praw człowieka — szczególnie przy systemach nadzorujących (monitoring, przechwytywanie sygnałów)
+
+Kwestie certyfikacji niezależnej — nie opierać się wyłącznie na deklaracjach producentów; wymagaj testów w niezależnych laboratoriach
+
+Budżet i harmonogram — certyfikacja, testy i audyty to koszty, które muszą być przewidziane we wdrożeniu polityki
